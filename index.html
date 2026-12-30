@@ -25,7 +25,7 @@
     <section>
       <p class="eyebrow"><span class="dot"></span> Qwen3.5-4B &nbsp; / &nbsp; BFCL V3</p>
       <h1>Parallel tool calling</h1>
-      <p class="lead">Can one fine-tuned adapter improve both overall accuracy and parallel calls, with thinking off and on?</p>
+      <p class="lead">One adapter improved parallel calls with thinking off. Overall accuracy fell sharply in both modes.</p>
     </section>
     <section class="demo" aria-label="Illustration of parallel calls">
       <div class="demoTop">
@@ -64,6 +64,19 @@
     <p class="intro">4,441 matched cases per run &nbsp;·&nbsp; 440 parallel cases &nbsp;·&nbsp; One original model and one final adapter</p>
     <div class="twocol" id="pairs"></div>
     <p class="note" id="decision"></p>
+    <details>
+      <summary>How certain are these changes?</summary>
+      <p>Each interval resamples groups of related questions together, keeping the same cases across all four conditions. The parallel change with thinking on spans zero. Both overall changes are negative throughout their intervals. One adapter cannot establish how stable the results are across training seeds.</p>
+      <a href="figures/overview.svg"><img src="figures/overview.svg" width="100%" alt="Original and adapted scores with pointwise 95% confidence intervals. Open the full diagram to zoom."></a>
+    </details>
+    <details>
+      <summary>Where did the adapter go wrong?</summary>
+      <p>It often called tools when none was relevant, then repeated failed actions in longer conversations. The training examples always supplied a tool call. Testing whether that caused the change would require a controlled comparison.</p>
+      <div class="twocol">
+        <div class="panel"><h3>A tip calculation</h3><p>Only weather tools were available. The original model answered without a call. The adapter requested wind and humidity for Paris in both modes.</p></div>
+        <div class="panel"><h3>A missing city</h3><p>Asked for wind speed without a location, the original made no call. The adapter tried a lookup in both modes. These practice examples were separate from scoring.</p></div>
+      </div>
+    </details>
     <details id="reader" hidden>
       <summary>Private request inspector</summary>
       <p>Latest exchange from this machine. Keep this panel private. No tools run here.</p>

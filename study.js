@@ -63,8 +63,9 @@ function compare() {
     ? "Raw pass rates cover scored cases only. The official overall score uses category weights."
     : changes.length !== 4
       ? "The test requires four positive changes. Scores appear after each full run. Pending values are unknown."
-      : (changes.every(x => x > 0) ? "All four observed changes are positive." : "At least one observed change is zero or negative.") +
-        " This is a descriptive comparison. See the paired uncertainty analysis before drawing conclusions.";
+      : (changes.every(x => x > 0) ? "All four observed changes are positive." :
+           `The study required gains on all four measures. ${changes.filter(x => x > 0).length} of 4 improved.`) +
+        " Changes are in percentage points.";
 }
 for (const tab of ["scores", "progress"]) el(tab).onclick = () => { mode = tab; compare(); };
 
