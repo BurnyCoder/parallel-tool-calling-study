@@ -10,7 +10,7 @@
 <circle cx="73" cy="52" r="8" fill="#94f2d1"/>
 <text x="145" y="61" font-size="23" font-weight="700" text-anchor="start" fill="#94f2d1">HYPERCURIOUS LAB    /    BFCL V3</text>
 <rect x="1152" y="27" width="384" height="50" rx="25" fill="#254471"/>
-<text x="1344" y="60" font-size="23" font-weight="700" text-anchor="middle" fill="#ffffff">0 of 4 evaluations complete</text>
+<text x="1344" y="60" font-size="23" font-weight="700" text-anchor="middle" fill="#ffffff">1 of 4 evaluations complete</text>
 <text x="64" y="144" font-size="68" font-weight="700" text-anchor="start" fill="#ffffff">Parallel tool calling with Qwen3.5-4B</text>
 <text x="66" y="197" font-size="32" font-weight="400" text-anchor="start" fill="#dce8ff">Can fine-tuning improve both parallel and overall scores with thinking off and on?</text>
 <rect x="64" y="232" width="1472" height="170" rx="18" fill="#ffffff"/>
@@ -56,7 +56,7 @@
 <text x="1278" y="631" font-size="23" font-weight="400" text-anchor="middle" fill="#435977">Dashes mark unavailable scores.</text>
 <text x="100" y="524" font-size="28" font-weight="700" text-anchor="start" fill="#10264b">Parallel</text>
 <text x="406" y="524" font-size="28" font-weight="400" text-anchor="middle" fill="#435977">Off</text>
-<text x="574" y="524" font-size="28" font-weight="700" text-anchor="middle" fill="#435977">—</text>
+<text x="574" y="524" font-size="28" font-weight="700" text-anchor="middle" fill="#10264b">80.23%</text>
 <text x="765" y="524" font-size="28" font-weight="700" text-anchor="middle" fill="#435977">—</text>
 <text x="939" y="524" font-size="28" font-weight="700" text-anchor="middle" fill="#435977">—</text>
 <text x="100" y="581" font-size="28" font-weight="700" text-anchor="start" fill="#10264b">Parallel</text>
@@ -66,7 +66,7 @@
 <text x="939" y="581" font-size="28" font-weight="700" text-anchor="middle" fill="#435977">—</text>
 <text x="100" y="638" font-size="28" font-weight="700" text-anchor="start" fill="#10264b">Overall</text>
 <text x="406" y="638" font-size="28" font-weight="400" text-anchor="middle" fill="#435977">Off</text>
-<text x="574" y="638" font-size="28" font-weight="700" text-anchor="middle" fill="#435977">—</text>
+<text x="574" y="638" font-size="28" font-weight="700" text-anchor="middle" fill="#10264b">66.11%</text>
 <text x="765" y="638" font-size="28" font-weight="700" text-anchor="middle" fill="#435977">—</text>
 <text x="939" y="638" font-size="28" font-weight="700" text-anchor="middle" fill="#435977">—</text>
 <text x="100" y="695" font-size="28" font-weight="700" text-anchor="start" fill="#10264b">Overall</text>
