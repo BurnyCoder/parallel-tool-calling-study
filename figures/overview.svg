@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title description" font-family="Arial, Helvetica, sans-serif">
 <title id="title">Parallel tool calling with Qwen3.5-4B</title>
-<desc id="description">Original and xLAM-adapted models on the same 4,441 BFCL V3 tasks with thinking off and on. All four changes must be positive. The joint test is pending.</desc>
+<desc id="description">Original and xLAM-adapted models on the same 4,441 BFCL V3 tasks with thinking off and on. 1 of 4 scores increased. The joint test did not pass.</desc>
 <rect x="0" y="0" width="1600" height="900" rx="0" fill="#f3f6fb"/>
 <rect x="0" y="0" width="1600" height="270" rx="0" fill="#10264b"/>
 <path d="M73 52 c22.5 0 22.5 -17 45 -17" fill="none" stroke="#94f2d1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -10,7 +10,7 @@
 <circle cx="73" cy="52" r="8" fill="#94f2d1"/>
 <text x="145" y="61" font-size="23" font-weight="700" text-anchor="start" fill="#94f2d1">HYPERCURIOUS LAB    /    BFCL V3</text>
 <rect x="1152" y="27" width="384" height="50" rx="25" fill="#254471"/>
-<text x="1344" y="60" font-size="23" font-weight="700" text-anchor="middle" fill="#ffffff">3 of 4 evaluations complete</text>
+<text x="1344" y="60" font-size="23" font-weight="700" text-anchor="middle" fill="#ffffff">4 of 4 evaluations complete</text>
 <text x="64" y="144" font-size="68" font-weight="700" text-anchor="start" fill="#ffffff">Parallel tool calling with Qwen3.5-4B</text>
 <text x="66" y="197" font-size="32" font-weight="400" text-anchor="start" fill="#dce8ff">Can fine-tuning improve both parallel and overall scores with thinking off and on?</text>
 <rect x="64" y="232" width="1472" height="170" rx="18" fill="#ffffff"/>
@@ -51,32 +51,43 @@
 <text x="1270" y="466" font-size="24" font-weight="700" text-anchor="middle" fill="#435977">Pointwise 95% interval</text>
 <path d="M96 484 h1408" fill="none" stroke="#c5d3e6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M96 601 h1408" fill="none" stroke="#c5d3e6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="1053" y="500" width="450" height="203" rx="12" fill="#f3f6fb"/>
-<text x="1278" y="592" font-size="27" font-weight="700" text-anchor="middle" fill="#435977">Paired analysis pending</text>
-<text x="1278" y="631" font-size="23" font-weight="400" text-anchor="middle" fill="#435977">Dashes mark unavailable scores.</text>
+<path d="M1078 498 v203" fill="none" stroke="#c5d3e6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1078" y="736" font-size="22" font-weight="700" text-anchor="middle" fill="#435977">−34</text>
+<path d="M1270 498 v203" fill="none" stroke="#435977" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1270" y="736" font-size="22" font-weight="700" text-anchor="middle" fill="#435977">0</text>
+<path d="M1462 498 v203" fill="none" stroke="#c5d3e6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1462" y="736" font-size="22" font-weight="700" text-anchor="middle" fill="#435977">34</text>
 <text x="100" y="524" font-size="28" font-weight="700" text-anchor="start" fill="#10264b">Parallel</text>
 <text x="406" y="524" font-size="28" font-weight="400" text-anchor="middle" fill="#435977">Off</text>
 <text x="574" y="524" font-size="28" font-weight="700" text-anchor="middle" fill="#10264b">80.23%</text>
 <text x="765" y="524" font-size="28" font-weight="700" text-anchor="middle" fill="#10264b">90.00%</text>
-<text x="939" y="524" font-size="28" font-weight="700" text-anchor="middle" fill="#435977">—</text>
+<text x="939" y="524" font-size="28" font-weight="700" text-anchor="middle" fill="#006e56">+9.77</text>
+<path d="M1304.9814937747446 515 H1345.91699307695 M1304.9814937747446 507 v16 M1345.91699307695 507 v16" fill="none" stroke="#006e56" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1325.1871657754011" cy="515" r="10" fill="#006e56"/>
 <text x="100" y="581" font-size="28" font-weight="700" text-anchor="start" fill="#10264b">Parallel</text>
 <text x="406" y="581" font-size="28" font-weight="400" text-anchor="middle" fill="#435977">On</text>
 <text x="574" y="581" font-size="28" font-weight="700" text-anchor="middle" fill="#10264b">88.18%</text>
-<text x="765" y="581" font-size="28" font-weight="700" text-anchor="middle" fill="#435977">—</text>
-<text x="939" y="581" font-size="28" font-weight="700" text-anchor="middle" fill="#435977">—</text>
+<text x="765" y="581" font-size="28" font-weight="700" text-anchor="middle" fill="#10264b">87.50%</text>
+<text x="939" y="581" font-size="28" font-weight="700" text-anchor="middle" fill="#ac3218">−0.68</text>
+<path d="M1249.558158104871 572 H1283.102986405807 M1249.558158104871 564 v16 M1283.102986405807 564 v16" fill="none" stroke="#ac3218" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1266.149732620321" cy="572" r="10" fill="#ac3218"/>
 <text x="100" y="638" font-size="28" font-weight="700" text-anchor="start" fill="#10264b">Overall</text>
 <text x="406" y="638" font-size="28" font-weight="400" text-anchor="middle" fill="#435977">Off</text>
 <text x="574" y="638" font-size="28" font-weight="700" text-anchor="middle" fill="#10264b">66.11%</text>
 <text x="765" y="638" font-size="28" font-weight="700" text-anchor="middle" fill="#10264b">40.11%</text>
-<text x="939" y="638" font-size="28" font-weight="700" text-anchor="middle" fill="#435977">—</text>
+<text x="939" y="638" font-size="28" font-weight="700" text-anchor="middle" fill="#ac3218">−26.01</text>
+<path d="M1113.0473590897839 629 H1134.0271193990811 M1113.0473590897839 621 v16 M1134.0271193990811 621 v16" fill="none" stroke="#ac3218" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1123.127760211148" cy="629" r="10" fill="#ac3218"/>
 <text x="100" y="695" font-size="28" font-weight="700" text-anchor="start" fill="#10264b">Overall</text>
 <text x="406" y="695" font-size="28" font-weight="400" text-anchor="middle" fill="#435977">On</text>
 <text x="574" y="695" font-size="28" font-weight="700" text-anchor="middle" fill="#10264b">71.19%</text>
-<text x="765" y="695" font-size="28" font-weight="700" text-anchor="middle" fill="#435977">—</text>
-<text x="939" y="695" font-size="28" font-weight="700" text-anchor="middle" fill="#435977">—</text>
+<text x="765" y="695" font-size="28" font-weight="700" text-anchor="middle" fill="#10264b">39.81%</text>
+<text x="939" y="695" font-size="28" font-weight="700" text-anchor="middle" fill="#ac3218">−31.39</text>
+<path d="M1082.1018052650065 686 H1104.1081463579164 M1082.1018052650065 678 v16 M1104.1081463579164 678 v16" fill="none" stroke="#ac3218" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1092.7600247384605" cy="686" r="10" fill="#ac3218"/>
 <text x="100" y="734" font-size="23" font-weight="400" text-anchor="start" fill="#435977">Change = tuned − original, in percentage points on the same tasks.</text>
 <rect x="0" y="778" width="1600" height="122" rx="0" fill="#10264b"/>
-<text x="66" y="832" font-size="39" font-weight="700" text-anchor="start" fill="#94f2d1">All four changes must be positive.</text>
-<text x="67" y="874" font-size="27" font-weight="400" text-anchor="start" fill="#ffffff">The joint test is pending.</text>
+<text x="66" y="832" font-size="39" font-weight="700" text-anchor="start" fill="#94f2d1">1 of 4 scores increased.</text>
+<text x="67" y="874" font-size="27" font-weight="400" text-anchor="start" fill="#ffffff">The joint test did not pass.</text>
 <text x="1534" y="849" font-size="25" font-weight="700" text-anchor="end" fill="#ffffff">github.com/BurnyCoder/parallel-tool-calling-llm</text>
 </svg>
