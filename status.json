@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-30T14:54:56+00:00",
+  "generated": "2026-12-30T15:09:41+00:00",
   "runs": [
     {
       "completed": 4441,
@@ -45,14 +45,14 @@
     "curve": []
   },
   "resources": {
-    "gpu_pct": 73,
+    "gpu_pct": 0,
     "vram_gib": 73.3642578125,
-    "cpu_pct": 3.2,
-    "ram_gib": 71.2042236328125,
-    "runpod_usd": 4.004943247675896,
+    "cpu_pct": 1.7,
+    "ram_gib": 73.58632278442383,
+    "runpod_usd": 5.073412518852287,
     "tinker_usd": null,
-    "simulator_usd": 1.8326844,
+    "simulator_usd": 2.39401245,
     "simulator_hold_usd": 0.0,
-    "total_usd": 5.8376276476758955
+    "total_usd": 7.467424968852287
   }
 }
