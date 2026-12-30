@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-30T13:56:44+00:00",
+  "generated": "2026-12-30T14:07:38+00:00",
   "runs": [
     {
       "completed": 0,
@@ -45,11 +45,11 @@
     "curve": []
   },
   "resources": {
-    "gpu_pct": null,
-    "vram_gib": null,
-    "cpu_pct": null,
-    "ram_gib": null,
-    "runpod_usd": null,
+    "gpu_pct": 0,
+    "vram_gib": 0.0,
+    "cpu_pct": 2.7,
+    "ram_gib": 73.69831466674805,
+    "runpod_usd": 0.2972,
     "tinker_usd": null,
     "total_usd": null
   }
