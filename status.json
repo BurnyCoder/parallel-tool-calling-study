@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-30T14:33:50+00:00",
+  "generated": "2026-12-30T14:54:56+00:00",
   "runs": [
     {
       "completed": 4441,
@@ -10,12 +10,12 @@
       "truncated": 10
     },
     {
-      "completed": 1120,
-      "scored": 1040,
-      "passes": 937,
-      "overall": null,
-      "parallel": null,
-      "truncated": 1
+      "completed": 4441,
+      "scored": 4441,
+      "passes": 3387,
+      "overall": 0.7119376820178686,
+      "parallel": 0.8818181818181818,
+      "truncated": 28
     },
     {
       "completed": 0,
@@ -45,14 +45,14 @@
     "curve": []
   },
   "resources": {
-    "gpu_pct": 83,
+    "gpu_pct": 73,
     "vram_gib": 73.3642578125,
     "cpu_pct": 3.2,
-    "ram_gib": 71.44612121582031,
-    "runpod_usd": 2.3520467482739025,
+    "ram_gib": 71.2042236328125,
+    "runpod_usd": 4.004943247675896,
     "tinker_usd": null,
-    "simulator_usd": 0.7453251,
-    "simulator_hold_usd": 0.156672,
-    "total_usd": 3.2540438482739025
+    "simulator_usd": 1.8326844,
+    "simulator_hold_usd": 0.0,
+    "total_usd": 5.8376276476758955
   }
 }
