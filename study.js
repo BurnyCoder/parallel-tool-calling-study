@@ -97,7 +97,8 @@ function render() {
     ["Tokens processed", number(t.tokens)], ["Training compute estimate", money(t.compute_usd)]
   ]);
   list("costs", [
-    ["Total recorded", money(r.total_usd)], ["RunPod", money(r.runpod_usd)], ["Tinker", money(r.tinker_usd)],
+    ["Estimate incl. holds", money(r.total_usd)], ["RunPod ceiling so far", money(r.runpod_usd)], ["Tinker compute", money(r.tinker_usd)],
+    ["Simulator", money(r.simulator_usd)], ["Open simulator holds", money(r.simulator_hold_usd)],
     ["GPU utilization", metric(r.gpu_pct)], ["GPU memory · GiB", number(r.vram_gib)],
     ["CPU utilization", metric(r.cpu_pct)], ["System RAM · GiB", number(r.ram_gib)]
   ]);
