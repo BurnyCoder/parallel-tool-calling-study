@@ -72,6 +72,16 @@ details { border-top: 1px solid var(--line); padding: 15px 0 }
 summary { font-weight: 600; cursor: pointer }
 details p { margin: 7px 0; max-width: 850px }
 #reader { margin-top: 16px }
+.validation { font-size: 14px; flex-wrap: wrap }
+#validation-progress { margin: 7px 0 15px }
+#teacher { grid-column: 1 / -1 }
+#teacher-form { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; margin: 16px 0 }
+#teacher-form select, #teacher-form input { margin: 0 0 0 6px }
+#teacher-form input { width: 5em; padding: 6px; border: 1px solid #aebdd2; border-radius: 7px; font: inherit }
+#teacher-form button { padding: 7px 15px; border: 0; border-radius: 8px; background: var(--blue); color: white; font-weight: 600 }
+#teacher .twocol { margin-top: 16px; font-weight: 600 }
+#teacher textarea { display: block; width: 100%; margin-top: 8px; resize: vertical; font: 13px/1.5 monospace; background: #14284e; color: white; border: 0; border-radius: 10px; padding: 14px }
+#teacher :is(input,textarea):focus-visible { outline: 3px solid #ef8527; outline-offset: 3px }
 select { padding: 6px 9px; border: 1px solid var(--line); border-radius: 7px; margin: 12px }
 pre { max-height: 440px; overflow: auto; overflow-wrap: anywhere; white-space: pre-wrap; background: #14284e; color: white; padding: 14px; border-radius: 10px; font-size: 13px }
 .links { color: var(--blue); flex-wrap: wrap; margin-top: 12px }

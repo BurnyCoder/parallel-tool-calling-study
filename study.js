@@ -91,10 +91,19 @@ function render() {
   const t = data.train, r = data.resources;
   el("step").textContent = numeric(t.step) ? "Step " + number(t.step) + " / " + number(t.steps) : "Pending";
   chart(t.curve);
+  const validating = numeric(t.validation_step) && t.validation_steps > 0;
+  el("validation-step").textContent = validating
+    ? number(t.validation_step) + " / " + number(t.validation_steps) + " batches"
+    : "Pending";
+  el("validation-progress").max = validating ? t.validation_steps : 1;
+  el("validation-progress").value = validating ? t.validation_step : 0;
   list("train", [
-    ["Training loss · nats", number(t.loss)], ["Last validation batch · nats", number(t.validation)],
+    ["Last training batch · nats", number(t.loss)],
     ["Learning rate", numeric(t.learning_rate) ? t.learning_rate.toExponential(3) : "Pending"],
-    ["Tokens processed", number(t.tokens)], ["Training compute estimate", money(t.compute_usd)]
+    ["Last validation batch · nats", number(t.validation)],
+    ["Mean validation loss · nats", number(t.validation_mean)],
+    ["Validation examples", number(t.validation_datums)],
+    ["Total tokens processed", number(t.tokens)], ["Tinker compute estimate", money(t.compute_usd)]
   ]);
   list("costs", [
     ["Estimate incl. holds", money(r.total_usd)], ["RunPod ceiling so far", money(r.runpod_usd)], ["Tinker compute", money(r.tinker_usd)],
@@ -105,7 +114,58 @@ function render() {
   el("access").textContent = data.local ? "Private monitor · 5 s refresh" : "Public study snapshot";
   el("updated").textContent = new Date(data.generated).toUTCString();
   el("reader").hidden = !data.local;
+  el("teacher").hidden = !teacherEnabled();
+  if (el("teacher").hidden) clearTeacher();
 }
+
+// Keep private values out of HTML markup. Never include these requests in periodic refresh.
+const teacherEnabled = () => data?.local && data.teacher_enabled && location.hostname === "127.0.0.1";
+let teacherRequest;
+function clearTeacher() {
+  teacherRequest?.abort();
+  teacherRequest = undefined;
+  el("teacher-prefix").value = "";
+  el("teacher-target").value = "";
+  el("teacher-status").textContent = "Private content loads on request. Close this panel to clear it.";
+}
+async function loadTeacher(event) {
+  event.preventDefault();
+  clearTeacher();
+  if (!teacherEnabled() || !el("teacher").open) return;
+  const phase = el("teacher-phase").value;
+  const index = el("teacher-position").valueAsNumber - 1;
+  const controller = new AbortController();
+  teacherRequest = controller;
+  el("teacher-status").textContent = "Reading this batch locally…";
+  try {
+    const response = await fetch("teacher/" + phase + "/" + index, {
+      cache: "no-store", credentials: "omit", signal: controller.signal,
+      headers: {"X-Study-Inspector": "1"}
+    });
+    if (!response.ok) throw Error();
+    const entry = await response.json();
+    if (teacherRequest !== controller || !teacherEnabled() || !el("teacher").open) return;
+    if (entry.status === "pending") {
+      el("teacher-status").textContent = "No completed batch for this selection yet.";
+    } else if (entry.status === "range") {
+      el("teacher-status").textContent = "Choose an example from 1 to " + number(entry.count) + ".";
+    } else if (entry.status === "ok") {
+      el("teacher-status").textContent = (entry.phase === "train" ? "Training" : "Validation") +
+        " batch " + number(entry.step) + " · Example " + number(entry.position + 1) +
+        " of " + number(entry.count) + " · Load again to refresh.";
+      el("teacher-prefix").value = entry.prefix;
+      el("teacher-target").value = entry.target;
+    } else throw Error();
+  } catch {
+    if (!controller.signal.aborted) {
+      el("teacher-status").textContent = "Example unavailable. Check the local tokenizer and frozen training files.";
+    }
+  }
+}
+el("teacher-form").onsubmit = loadTeacher;
+el("teacher-form").oninput = clearTeacher;
+el("teacher").ontoggle = () => { if (!el("teacher").open) clearTeacher(); };
+window.addEventListener("pagehide", clearTeacher);
 
 async function fetchJSON(url) {
   const response = await fetch(url, {cache: "no-store"});

@@ -77,7 +77,12 @@
       <div class="heading"><h2>Adapter training</h2><span class="tag" id="step">Pending</span></div>
       <p>One supervised pass · Rank 32 · Seed 42</p>
       <div id="chart"></div>
+      <div class="heading validation">
+        <b>Validation</b><span id="validation-step">Pending</span>
+      </div>
+      <progress id="validation-progress" aria-label="Completed validation batches" value="0" max="1"></progress>
       <dl id="train"></dl>
+      <p class="fine">Validation loss averages the supervised examples in all completed validation batches. Lower loss means the model assigned more probability to the teacher labels.</p>
     </div>
     <div class="panel">
       <div class="heading"><h2>Resources</h2><span class="tag">USD 100 cap</span></div>
@@ -85,6 +90,24 @@
       <dl id="costs"></dl>
       <p class="fine">The estimate includes elapsed GPU time at the reserved rate, completed training batches, simulator usage and unsettled requests. Provider billing may lag. CPU and system RAM can include other activity on the host.</p>
     </div>
+    <details id="teacher" hidden>
+      <summary>Private training example inspector</summary>
+      <p>Load one example from a completed batch on this machine. In teacher forcing, each prediction uses the preceding reference tokens. The target is a dataset label. No reply was sampled.</p>
+      <form id="teacher-form" autocomplete="off">
+        <label>Batch <select id="teacher-phase">
+          <option value="latest">Latest completed</option>
+          <option value="train">Latest training</option>
+          <option value="validation">Latest validation</option>
+        </select></label>
+        <label>Example <input id="teacher-position" type="number" min="1" max="128" value="1" required></label>
+        <button type="submit">Load example</button>
+      </form>
+      <p class="fine" id="teacher-status" role="status">Private content loads on request. Close this panel to clear it.</p>
+      <div class="twocol" translate="no">
+        <label>Teacher-forced prefix<textarea id="teacher-prefix" rows="12" readonly spellcheck="false" autocomplete="off"></textarea></label>
+        <label>Supervised target · teacher label<textarea id="teacher-target" rows="12" readonly spellcheck="false" autocomplete="off"></textarea></label>
+      </div>
+    </details>
   </section>
 
   <section id="method" class="block">
