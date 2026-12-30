@@ -1,0 +1,110 @@
+:root {
+  color-scheme: light;
+  --ink: #122443;
+  --muted: #526379;
+  --blue: #204dcc;
+  --line: #d7dfea;
+  --background: #f5f7fb;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--background); color: var(--ink); font: 16px/1.55 "Segoe UI", Arial, sans-serif }
+.wrap { width: min(1120px, 92%); margin: auto }
+header { border-bottom: 1px solid var(--line); background: white }
+.top, .brand, nav, .links, .heading, .stamp, .demoTop, .switch { display: flex; align-items: center }
+.top, .heading, .demoTop, .stamp { justify-content: space-between; gap: 12px }
+.top { min-height: 74px }
+.brand { gap: 12px; font-size: 19px; font-weight: 730; letter-spacing: -.6px }
+.brand svg { width: 36px; fill: var(--blue); stroke: var(--blue) }
+.brand path { fill: none; stroke-width: 3 }
+nav, .links { gap: 26px; font-size: 14px; font-weight: 600 }
+a { text-decoration: none; color: inherit }
+a:hover { color: var(--blue); text-decoration: underline }
+button, select { font: inherit; color: inherit; cursor: pointer }
+button:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visible { outline: 3px solid #ef8527; outline-offset: 3px }
+.hero, .twocol { display: grid; align-items: stretch; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px }
+.hero { grid-template-columns: 1.15fr 1fr; gap: 6%; align-items: center; padding: 48px 0 42px }
+.eyebrow, .stamp, .tag, footer { font-size: 13px; font-weight: 600 }
+.eyebrow { text-transform: uppercase; letter-spacing: .12em; color: var(--blue) }
+.dot { display: inline-block; background: #e97721; height: 9px; width: 9px; border-radius: 50%; margin-right: 5px }
+h1, h2, h3, p, dl { margin: 0 }
+h1, h2, h3 { line-height: 1.12; font-weight: 690 }
+h1 { margin: 14px 0 18px; font-size: clamp(42px, 5vw, 65px); letter-spacing: -.065em }
+h2 { font-size: 28px; letter-spacing: -.04em }
+h3 { font-size: 19px; letter-spacing: -.02em }
+p { color: var(--muted) }
+.lead { font-size: clamp(17px, 1.7vw, 21px); max-width: 510px; line-height: 1.48 }
+.demo { background: linear-gradient(118deg, #16387c, #1d51c1); border-radius: 18px; color: white; padding: 21px 24px }
+.demo p { color: #e9f2ff; font-size: 13px }
+.demo svg { display: block; width: 100%; margin: 12px 0; font-size: 15px }
+.switch { gap: 2px; padding: 3px; border-radius: 10px; background: #e4e9f2; font-size: 14px; font-weight: 600 }
+.switch button { background: none; border: 0; border-radius: 7px; color: var(--muted); padding: 6px 13px }
+.demo .switch { background: #123877; font-size: 12px }
+.demo button { color: white; padding: 5px 10px }
+.switch button[aria-pressed=true] { color: var(--blue); background: white; box-shadow: 0 1px 3px #183e6b22 }
+.stamp { padding: 11px 0; color: var(--muted); border-block: 1px solid var(--line); flex-wrap: wrap }
+.stamp span:first-child { color: var(--ink) }
+.block { padding: 31px 0 0 }
+.heading + p { font-size: 15px; margin: 8px 0 18px }
+.panel { background: white; border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px }
+.tag { border-radius: 6px; background: #eaf0ff; color: #204593; padding: 4px 9px; white-space: nowrap }
+.panel h2 { font-size: 23px }
+table { width: 100%; border-collapse: collapse; margin-top: 16px; text-align: right; white-space: nowrap; font-size: 15px; font-variant-numeric: tabular-nums }
+th { font-weight: 600 }
+tr > :first-child { text-align: left }
+thead th { color: var(--muted); font-size: 13px; padding: 4px 0 9px }
+tbody td, tbody th { border-top: 1px solid #e6ebf3; padding: 11px 0 }
+.faint { color: var(--muted); font-size: 13px }
+.gain { color: #00714f; font-weight: 700 }
+.loss { color: #ac3218; font-weight: 700 }
+.note { margin-top: 15px; font-size: 15px }
+.trace { padding-top: 17px }
+.trace .heading { font-size: 14px; flex-wrap: wrap }
+progress { display: block; width: 100%; height: 10px; accent-color: var(--blue); margin: 5px 0 }
+dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; font-size: 14px }
+dl div { padding: 7px 0; border-top: 1px solid #e6ebf3 }
+dt, .fine { color: var(--muted); font-size: 13px }
+dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 600 }
+.fine { margin-top: 14px }
+#chart { display: grid; align-items: center; min-height: 92px; background: #f5f8ff; margin-bottom: 15px; padding: 8px; border-radius: 6px; color: var(--muted); font-size: 14px; text-align: center }
+#chart svg { width: 100%; max-height: 120px }
+#method h2 { margin: 10px 0 20px }
+details { border-top: 1px solid var(--line); padding: 15px 0 }
+summary { font-weight: 600; cursor: pointer }
+details p { margin: 7px 0; max-width: 850px }
+#reader { margin-top: 16px }
+select { padding: 6px 9px; border: 1px solid var(--line); border-radius: 7px; margin: 12px }
+pre { max-height: 440px; overflow: auto; overflow-wrap: anywhere; white-space: pre-wrap; background: #14284e; color: white; padding: 14px; border-radius: 10px; font-size: 13px }
+.links { color: var(--blue); flex-wrap: wrap; margin-top: 12px }
+footer.wrap { border-top: 1px solid var(--line); margin-top: 35px; padding: 20px 0 40px; color: var(--muted) }
+@media (max-width: 970px) {
+  .hero { gap: 3%; grid-template-columns: 1fr 1.1fr }
+  .demoTop { flex-wrap: wrap }
+  .panel { padding: 18px }
+}
+@media (max-width: 800px) {
+  .wrap { max-width: 610px }
+  .hero, .twocol { grid-template-columns: minmax(0, 1fr); gap: 16px }
+  .hero { padding: 26px 0 }
+  .heading, .stamp { flex-wrap: wrap; gap: 6px }
+  .top { min-height: 60px }
+  nav a:not(:last-child) { display: none }
+  .demo { padding: 16px }
+  h1 { margin: 8px 0 12px; font-size: clamp(32px, 9.7vw, 55px) }
+  .demo svg { max-height: 114px }
+  .block { padding-top: 22px }
+  .heading + p { font-size: 14px; margin: 8px 0 14px }
+  .links { gap: 13px }
+  .stamp { font-size: 12px }
+}
+@media (max-width: 475px) {
+  .brand { font-size: 16px; gap: 7px }
+  .demoTop b { font-size: 14px }
+  .demo button { padding: 4px 6px }
+  .demoTop { gap: 6px }
+  h2 { font-size: 23px }
+  .panel { padding: 13px }
+  h3 { font-size: 17px }
+  table, thead th, .faint { font-size: 12px }
+  .switch button { padding-inline: 8px }
+  .switch { font-size: 12px }
+}
