@@ -1,0 +1,63 @@
+{
+  "generated": "2026-12-31T21:36:26+00:00",
+  "small": true,
+  "runs": [
+    {
+      "completed": 0,
+      "scored": 0,
+      "passes": null,
+      "overall": null,
+      "parallel": null,
+      "truncated": null
+    },
+    {
+      "completed": 0,
+      "scored": 0,
+      "passes": null,
+      "overall": null,
+      "parallel": null,
+      "truncated": null
+    },
+    {
+      "completed": 0,
+      "scored": 0,
+      "passes": null,
+      "overall": null,
+      "parallel": null,
+      "truncated": null
+    },
+    {
+      "completed": 0,
+      "scored": 0,
+      "passes": null,
+      "overall": null,
+      "parallel": null,
+      "truncated": null
+    }
+  ],
+  "train": {
+    "tokens": null,
+    "compute_usd": null,
+    "loss": null,
+    "learning_rate": null,
+    "step": null,
+    "steps": null,
+    "validation": null,
+    "validation_step": null,
+    "validation_steps": null,
+    "validation_mean": null,
+    "validation_datums": null,
+    "curve": []
+  },
+  "resources": {
+    "gpu_pct": null,
+    "vram_gib": null,
+    "cpu_pct": null,
+    "ram_gib": null,
+    "runpod_usd": 0.0,
+    "tinker_usd": null,
+    "simulator_usd": 0,
+    "simulator_hold_usd": 0,
+    "total_usd": 0.0
+  }
+}

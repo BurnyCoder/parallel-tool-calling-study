@@ -104,10 +104,11 @@ function render() {
     ["Last validation batch · nats", number(t.validation)],
     ["Mean validation loss · nats", number(t.validation_mean)],
     ["Validation examples", number(t.validation_datums)],
-    ["Total tokens processed", number(t.tokens)], ["Tinker compute estimate", money(t.compute_usd)]
+    ["Total tokens processed", number(t.tokens)], ...(data.small ? [] : [["Tinker compute estimate", money(t.compute_usd)]])
   ]);
   list("costs", [
-    ["Estimate incl. holds", money(r.total_usd)], ["RunPod ceiling so far", money(r.runpod_usd)], ["Tinker compute", money(r.tinker_usd)],
+    ["Estimate incl. holds", money(r.total_usd)], ["RunPod ceiling so far", money(r.runpod_usd)],
+    ...(data.small ? [] : [["Tinker compute", money(r.tinker_usd)]]),
     ["Simulator", money(r.simulator_usd)], ["Open simulator holds", money(r.simulator_hold_usd)],
     ["GPU utilization", metric(r.gpu_pct)], ["GPU memory · GiB", number(r.vram_gib)],
     ["CPU utilization", metric(r.cpu_pct)], ["System RAM · GiB", number(r.ram_gib)]
@@ -185,7 +186,7 @@ async function inspectAttempt() {
 el("reader").ontoggle = el("slot").onchange = inspectAttempt;
 async function refresh() {
   try {
-    data = await fetchJSON("status.json");
+    data = await fetchJSON(document.body.dataset.snapshot || "status.json");
     render();
     await inspectAttempt();
   } catch {
