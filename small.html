@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parallel tool calling · Qwen3.5-0.8B study</title>
+  <link rel="stylesheet" href="study.css">
+  <script defer src="study.js"></script>
+</head>
+<body data-snapshot="small-status.json">
+<header>
+  <div class="wrap top">
+    <a class="brand" href="#study" aria-label="Hypercurious Lab, study overview">
+      <svg viewBox="0 0 42 36" aria-hidden="true">
+        <path d="M5 18H14C23 18 18 6 28 6H37M14 18C23 18 18 30 28 30H37"/>
+        <circle cx="5" cy="18" r="4"/><circle cx="37" cy="6" r="4"/><circle cx="37" cy="30" r="4"/>
+      </svg>Hypercurious Lab
+    </a>
+    <nav aria-label="Study"><a href="index.html">4B study</a><a href="#results">Results</a><a href="#training">Training</a><a href="#method">Method</a>
+      <a href="https://github.com/BurnyCoder/parallel-tool-calling-study">GitHub ↗</a></nav>
+  </div>
+</header>
+<main class="wrap" id="study">
+  <div class="hero">
+    <section>
+      <p class="eyebrow"><span class="dot"></span> Qwen3.5-0.8B &nbsp; / &nbsp; BFCL V3</p>
+      <h1>Parallel tool calling</h1>
+      <p class="lead">Can a smaller assistant request several tools in one reply and still recognize when a tool would be unhelpful?</p>
+    </section>
+    <section class="demo" aria-label="Illustration of parallel calls">
+      <div class="demoTop">
+        <b>One reply, two calls</b>
+        <div class="switch" role="group" aria-label="Illustration">
+          <button type="button" aria-pressed="true" id="same">Same tool</button>
+          <button type="button" aria-pressed="false" id="different">Different tools</button>
+        </div>
+      </div>
+      <svg viewBox="0 0 420 110" role="img" aria-labelledby="illustration">
+        <title id="illustration">Two independent weather lookups in one response</title>
+        <g fill="none" stroke="#91c5ff" stroke-width="2">
+          <path d="M107 55H124C157 55 146 25 176 25H198M124 55C157 55 146 85 176 85H198"/>
+        </g>
+        <g fill="#b9f4d0"><circle cx="107" cy="55" r="4"/><circle cx="198" cy="25" r="4"/><circle cx="198" cy="85" r="4"/></g>
+        <rect x="3" y="34" width="95" height="42" rx="9" fill="#ecf1ff"/>
+        <text x="50" y="60" text-anchor="middle" fill="#12275b" font-weight="700">Assistant</text>
+        <g fill="#143a80" stroke="#6e98e9"><rect x="207" y="4" width="210" height="42" rx="9"/><rect x="207" y="64" width="210" height="42" rx="9"/></g>
+        <g fill="#d0ffdf" text-anchor="middle" font-family="monospace">
+          <text x="312" y="30">weather("Paris")</text><text x="312" y="90" id="tool">weather("Tokyo")</text>
+        </g>
+      </svg>
+      <p id="example">Illustration · Both cities are known before either call returns.</p>
+    </section>
+  </div>
+
+  <div class="stamp"><span id="access">Study snapshot</span><span id="updated" role="status">Reading status…</span></div>
+  <section id="results" class="block">
+    <div class="heading">
+      <h2>Paired results</h2>
+      <div class="switch" role="group" aria-label="Measurement view">
+        <button type="button" id="scores" aria-pressed="true">Scores</button>
+        <button type="button" id="progress" aria-pressed="false">Run progress</button>
+      </div>
+    </div>
+    <p class="intro">4,441 matched cases per run &nbsp;·&nbsp; 440 parallel cases &nbsp;·&nbsp; One original model and one final adapter</p>
+    <div class="twocol" id="pairs"></div>
+    <p class="note" id="decision"></p>
+    <details><summary>What else do we measure?</summary><p>Four fixed response tests and two interactive benchmarks use the same tasks before and after training. The linked report separates their results from the four primary comparisons above.</p></details><details id="reader" hidden>
+      <summary>Private request inspector</summary>
+      <p>Latest exchange from this machine. Keep this panel private. No tools run here.</p>
+      <label>Evaluation <select id="slot"><option value="0">Original · off</option><option value="1">Original · on</option><option value="2">Adapted · off</option><option value="3">Adapted · on</option></select></label>
+      <div class="twocol"><div><h3>Prompt and schemas</h3><pre id="request"></pre></div><div><h3>Server response</h3><pre id="response"></pre></div></div>
+    </details>
+  </section>
+
+  <section class="twocol block" id="training">
+    <div class="panel">
+      <div class="heading"><h2>Adapter training</h2><span class="tag" id="step">Pending</span></div>
+      <p>Unsloth on RunPod · One supervised pass · Rank 32 · Seed 42</p>
+      <div id="chart"></div>
+      <div class="heading validation">
+        <b>Validation</b><span id="validation-step">Pending</span>
+      </div>
+      <progress id="validation-progress" aria-label="Completed validation batches" value="0" max="1"></progress>
+      <dl id="train"></dl>
+      <p class="fine">Validation loss averages the supervised examples in all completed validation batches. Lower loss means the model assigned more probability to the teacher labels.</p>
+    </div>
+    <div class="panel">
+      <div class="heading"><h2>Resources</h2><span class="tag">USD 25 cap</span></div>
+      <p>Cost estimates and sampled hardware readings</p>
+      <dl id="costs"></dl>
+      <p class="fine">The estimate includes elapsed GPU time at the reserved rate, simulator usage and unsettled requests. Provider billing may lag. CPU and system RAM can include other activity on the host.</p>
+    </div>
+    <details id="teacher" hidden>
+      <summary>Private training example inspector</summary>
+      <p>Load one example from a completed batch on this machine. In teacher forcing, each prediction uses the preceding reference tokens. The target is a dataset label. No reply was sampled.</p>
+      <form id="teacher-form" autocomplete="off">
+        <label>Batch <select id="teacher-phase">
+          <option value="latest">Latest completed</option>
+          <option value="train">Latest training</option>
+          <option value="validation">Latest validation</option>
+        </select></label>
+        <label>Example <input id="teacher-position" type="number" min="1" max="128" value="1" required></label>
+        <button type="submit">Load example</button>
+      </form>
+      <p class="fine" id="teacher-status" role="status">Private content loads on request. Close this panel to clear it.</p>
+      <div class="twocol" translate="no">
+        <label>Teacher-forced prefix<textarea id="teacher-prefix" rows="12" readonly spellcheck="false" autocomplete="off"></textarea></label>
+        <label>Supervised target · teacher label<textarea id="teacher-target" rows="12" readonly spellcheck="false" autocomplete="off"></textarea></label>
+      </div>
+    </details>
+  </section>
+
+  <section id="method" class="block">
+    <h2>How to read this study</h2>
+    <details open><summary>What counts as a parallel call?</summary>
+      <p>The assistant must request every required function with the correct arguments in one reply. The order can vary. A later call that needs an earlier result belongs to a sequence. This test measures call accuracy, independent of how fast a server executes the calls.</p>
+    </details>
+    <details><summary>Why are there four changes?</summary>
+      <p>For each thinking setting, subtract the original model’s score from the same model with the adapter. Both the official weighted benchmark score and accuracy across parallel cases must rise in each setting. The two measures overlap. The overall score includes parallel calls.</p>
+    </details>
+    <details><summary>What can one run establish?</summary>
+      <p>The comparison covers this checkpoint, this adapter and these cases. Statistical support requires all four one-sided lower bounds to exceed zero under the prespecified analysis. One training seed cannot measure variation across training runs.</p>
+    </details>
+    <div class="links"><a href="https://burnycoder.github.io/parallel-tool-calling-study/small-paper.pdf">Study paper ↗</a><a href="https://github.com/ShishirPatil/gorilla/releases/tag/v1.3">BFCL release ↗</a><a href="https://arxiv.org/abs/2406.18518">APIGen ↗</a></div>
+  </section>
+</main>
+<footer class="wrap">Libor “Burny” Burian · Hypercurious Lab</footer>
+</body>
+</html>
